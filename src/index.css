@@ -1,0 +1,329 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --soft-pink: #F8E7EA;
+  --blush-pink: #E9BFCB;
+  --dusty-rose: #D99AAE;
+  --cream: #FFF8F2;
+  --deep-rose: #A76C7B;
+  --deep-rose-dark: #8B5564;
+  --dark-text: #46343B;
+  --muted-text: #725B63;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--cream);
+    color: var(--dark-text);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'DM Sans', 'Poppins', system-ui, sans-serif;
+    background-color: var(--cream);
+    color: var(--dark-text);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--deep-rose);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Ultra-lightweight ambient paper sheen (no live SVG turbulence or blend-mode overhead) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(rgba(167, 108, 123, 0.08) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(233, 191, 203, 0.09) 0.6px, transparent 0.6px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+}
+
+/* Soft zero-cost radial ambient orbs (replaces heavy filter: blur(64px) divs) */
+.orb-blush {
+  background: radial-gradient(circle, rgba(233, 191, 203, 0.42) 0%, rgba(233, 191, 203, 0.14) 45%, transparent 72%);
+}
+
+.orb-rose {
+  background: radial-gradient(circle, rgba(217, 154, 174, 0.34) 0%, rgba(217, 154, 174, 0.1) 46%, transparent 72%);
+}
+
+.orb-cream {
+  background: radial-gradient(circle, rgba(255, 248, 242, 0.78) 0%, rgba(255, 248, 242, 0.25) 48%, transparent 74%);
+}
+
+.orb-warm {
+  background: radial-gradient(circle, rgba(230, 207, 168, 0.42) 0%, rgba(233, 191, 203, 0.22) 44%, transparent 72%);
+}
+
+/* GPU-composited decorative keyframes (runs on compositor thread, zero JS tick overhead) */
+@keyframes balloon-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--r0, -3deg));
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(var(--sway, 8px), -40vh, 0) rotate(var(--r1, 4deg));
+  }
+  62% {
+    transform: translate3d(calc(var(--sway, 8px) * -0.7), -82vh, 0) rotate(var(--r2, -3deg));
+  }
+  88% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 8px) * 0.35), -134vh, 0) rotate(var(--r0, -3deg));
+    opacity: 0;
+  }
+}
+
+@keyframes heart-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8) rotate(-6deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--ho, 0.42);
+  }
+  50% {
+    transform: translate3d(var(--hd, 12px), -55vh, 0) scale(1) rotate(8deg);
+    opacity: var(--ho, 0.42);
+  }
+  88% {
+    opacity: var(--ho, 0.42);
+  }
+  100% {
+    transform: translate3d(calc(var(--hd, 12px) * -0.5), -110vh, 0) scale(0.75) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    transform: scale3d(0.35, 0.35, 1) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale3d(1, 1, 1) rotate(45deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale3d(0.55, 0.55, 1) rotate(80deg);
+    opacity: 0.18;
+  }
+}
+
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale3d(1.06, 1.06, 1);
+    opacity: 1;
+  }
+}
+
+.anim-balloon {
+  animation-name: balloon-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+  will-change: transform, opacity;
+}
+
+.anim-heart {
+  animation-name: heart-rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+  will-change: transform, opacity;
+}
+
+.anim-sparkle {
+  animation-name: sparkle-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+  will-change: transform, opacity;
+}
+
+.anim-orb {
+  animation: orb-breathe 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.decor-layer {
+  contain: layout style paint;
+}
+
+/* Scrapbook dotted paper background */
+.scrapbook-paper {
+  background-color: #FCF5EE;
+  background-image:
+    radial-gradient(rgba(167, 108, 123, 0.16) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(248, 231, 234, 0.45) 0%, rgba(255, 248, 242, 0.9) 50%, rgba(248, 231, 234, 0.45) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Letter lined paper subtle texture */
+.letter-paper {
+  background-color: #FFFBF6;
+  background-image:
+    linear-gradient(to right, rgba(217, 154, 174, 0.12) 0px, transparent 1px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(217, 154, 174, 0.12) 32px
+    );
+}
+
+/* Soft glassmorphism surface used sparingly (lighter blur for silky mobile scrolling) */
+.glass-rose {
+  background: rgba(255, 248, 242, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(233, 191, 203, 0.55);
+}
+
+/* Washi tape decorative strip for Polaroid photos */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 231, 234, 0.82) 0%,
+    rgba(233, 191, 203, 0.65) 50%,
+    rgba(248, 231, 234, 0.85) 100%
+  );
+  box-shadow: 0 2px 6px rgba(70, 52, 59, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.washi-tape::before,
+.washi-tape::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 248, 242, 0.5) 2px,
+    rgba(255, 248, 242, 0.5) 4px
+  );
+}
+.washi-tape::before { left: 0; }
+.washi-tape::after { right: 0; }
+
+/* Custom elegant range slider for music player */
+input[type='range'].rose-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].rose-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(217, 154, 174, 0.35);
+}
+
+input[type='range'].rose-slider-transparent::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+input[type='range'].rose-slider-transparent::-moz-range-track {
+  background: transparent;
+}
+
+input[type='range'].rose-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #A76C7B;
+  margin-top: -4px;
+  box-shadow: 0 2px 6px rgba(167, 108, 123, 0.4);
+  transition: transform 0.2s ease;
+}
+
+input[type='range'].rose-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type='range'].rose-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(217, 154, 174, 0.35);
+}
+
+input[type='range'].rose-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: #A76C7B;
+  box-shadow: 0 2px 6px rgba(167, 108, 123, 0.4);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E9BFCB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D99AAE;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
