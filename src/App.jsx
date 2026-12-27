@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { MusicPlayer } from './components/MusicPlayer';
+import { FloatingBalloons } from './components/FloatingBalloons';
 import { SectionDivider } from './components/SectionDivider';
 import { Welcome } from './sections/Welcome';
 import { BirthdayHero } from './sections/BirthdayHero';
@@ -11,6 +12,7 @@ import { Reasons } from './sections/Reasons';
 import { OurSong } from './sections/OurSong';
 import { BirthdayCake } from './sections/BirthdayCake';
 import { SecretMessage } from './sections/SecretMessage';
+import { LoveQuestion } from './sections/LoveQuestion';
 import { FinalMoment } from './sections/FinalMoment';
 import { useAudioPlayer } from './hooks/useAudioPlayer';
 import { birthdayData } from './data/birthdayData';
@@ -50,6 +52,7 @@ export default function App() {
     <div className="relative min-h-screen bg-cream text-dark-text">
       {/* Subtle film grain texture across the experience */}
       <div className="grain-overlay" aria-hidden="true" />
+      <FloatingBalloons position="fixed" perSide={3} className="z-[5]" />
 
       {/* Section 1: The Secret Entrance */}
       <AnimatePresence mode="wait">
@@ -101,7 +104,12 @@ export default function App() {
         {/* Section 8: The Secret Message */}
         <SecretMessage />
 
-        {/* Section 9: Final Moment */}
+        <SectionDivider className="bg-cream py-2" />
+
+        {/* Section 9: Love Question */}
+        <LoveQuestion />
+
+        {/* Section 10: Final Moment */}
         <FinalMoment onReplay={handleReplay} />
       </motion.main>
 

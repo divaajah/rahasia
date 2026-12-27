@@ -2,7 +2,6 @@ import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, RotateCcw } from 'lucide-react';
 import { FloatingHearts } from '../components/FloatingHearts';
-import { FloatingBalloons } from '../components/FloatingBalloons';
 import { SparkleEffect } from '../components/SparkleEffect';
 import { birthdayData } from '../data/birthdayData';
 
@@ -12,7 +11,6 @@ export const FinalMoment = memo(function FinalMoment({ onReplay }) {
       id="final"
       className="relative overflow-hidden bg-gradient-to-b from-[#F8E7EA] via-[#F2D5DD] to-[#FFF8F2] px-6 pb-28 pt-24 sm:pb-24 sm:pt-32"
     >
-      <FloatingBalloons perSide={3} />
       <FloatingHearts count={8} />
       <SparkleEffect count={10} />
 

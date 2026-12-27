@@ -79,7 +79,11 @@ const BalloonItem = memo(function BalloonItem({ balloon, side }) {
  * Colorful GPU-composited floating balloons confined strictly to left & right edge rails.
  * Uses pure CSS translate3d keyframes + React.memo for effortless 60fps performance.
  */
-export const FloatingBalloons = memo(function FloatingBalloons({ perSide = 3, className = '' }) {
+export const FloatingBalloons = memo(function FloatingBalloons({
+  perSide = 3,
+  className = '',
+  position = 'absolute',
+}) {
   const prefersReduced = useReducedMotionPref();
 
   const { leftBalloons, rightBalloons } = useMemo(() => {
@@ -108,7 +112,7 @@ export const FloatingBalloons = memo(function FloatingBalloons({ perSide = 3, cl
   return (
     <div
       aria-hidden="true"
-      className={`decor-layer pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+      className={`decor-layer pointer-events-none ${position === 'fixed' ? 'fixed' : 'absolute'} inset-0 overflow-hidden ${className}`}
     >
       <div className="absolute inset-y-0 left-0 w-16 opacity-60 sm:w-36 sm:opacity-90 md:w-44 lg:w-52 lg:opacity-100">
         {leftBalloons.map((balloon) => (

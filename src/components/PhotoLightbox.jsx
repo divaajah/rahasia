@@ -1,6 +1,65 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X, Calendar } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flower2, Heart, Leaf, X } from 'lucide-react';
+import { useReducedMotionPref } from '../hooks/useReducedMotionPref';
+
+const ROMANCE_ICONS = [Heart, Flower2, Leaf];
+
+function PhotoRomanceBurst() {
+  const prefersReduced = useReducedMotionPref();
+
+  if (prefersReduced) return null;
+
+  const particles = Array.from({ length: 18 }, (_, index) => {
+    const angle = (index / 18) * Math.PI * 2;
+    const distance = 180 + (index % 4) * 55;
+
+    return {
+      id: index,
+      Icon: ROMANCE_ICONS[index % ROMANCE_ICONS.length],
+      x: Math.cos(angle) * distance,
+      y: Math.sin(angle) * distance,
+      size: 16 + (index % 4) * 5,
+      delay: (index % 6) * 0.035,
+      duration: 1.35 + (index % 5) * 0.12,
+      rotate: index % 2 === 0 ? 160 : -160,
+    };
+  });
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+    >
+      {particles.map(({ id, Icon, x, y, size, delay, duration, rotate }) => (
+        <motion.span
+          key={id}
+          initial={{ x: 0, y: 0, opacity: 0, scale: 0.2, rotate: 0 }}
+          animate={{
+            x: [0, x * 0.72, x],
+            y: [0, y * 0.72, y],
+            opacity: [0, 1, 0.9, 0],
+            scale: [0.2, 1.15, 0.85],
+            rotate: [0, rotate * 0.55, rotate],
+          }}
+          transition={{
+            duration,
+            delay,
+            times: [0, 0.25, 0.75, 1],
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-dusty-rose"
+          style={{ width: size, height: size }}
+        >
+          <Icon
+            className={id % 3 === 0 ? 'fill-dusty-rose/35' : ''}
+            style={{ width: size, height: size }}
+          />
+        </motion.span>
+      ))}
+    </div>
+  );
+}
 
 export function PhotoLightbox({ memories, activeIndex, onClose, onNavigate }) {
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < memories.length;
@@ -39,6 +98,8 @@ export function PhotoLightbox({ memories, activeIndex, onClose, onNavigate }) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-dark-text/75 p-4 backdrop-blur-md sm:p-6"
           onClick={onClose}
         >
+          <PhotoRomanceBurst key={current.id} />
+
           {/* Close button */}
           <button
             type="button"
@@ -83,7 +144,7 @@ export function PhotoLightbox({ memories, activeIndex, onClose, onNavigate }) {
             exit={{ opacity: 0, scale: 0.94, y: -10 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-2xl bg-warm-paper p-3.5 pb-6 shadow-2xl sm:p-5 sm:pb-7"
+            className="relative w-full max-w-lg rounded-2xl bg-warm-paper p-3.5 shadow-2xl sm:p-5"
           >
             <div className="relative aspect-[4/5] max-h-[62vh] w-full overflow-hidden rounded-xl bg-soft-pink">
               <img
@@ -93,30 +154,6 @@ export function PhotoLightbox({ memories, activeIndex, onClose, onNavigate }) {
               />
             </div>
 
-            <div className="mt-5 px-2 text-center">
-              <div className="mb-2 flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-text">
-                {current.date && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3 w-3 text-deep-rose" />
-                    {current.date}
-                  </span>
-                )}
-                <span aria-hidden="true">•</span>
-                <span className="tabular-nums">
-                  {String(activeIndex + 1).padStart(2, '0')} / {String(memories.length).padStart(2, '0')}
-                </span>
-              </div>
-
-              <h3 className="font-handwriting text-2xl text-dark-text sm:text-3xl">
-                {current.caption}
-              </h3>
-
-              {current.description && (
-                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-text">
-                  {current.description}
-                </p>
-              )}
-            </div>
           </motion.div>
         </motion.div>
       )}

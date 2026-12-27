@@ -6,7 +6,7 @@ import memory5 from '../assets/images/memory-5.jpg';
 import memory6 from '../assets/images/memory-6.jpg';
 import musicCover from '../assets/images/music-cover.jpg';
 import favoriteMoment from '../assets/images/favorite-moment.jpg';
-import ourSongAudio from '../assets/music/Sampai Jadi Debu - Banda Neira (Saxophone Cover by Dori Wirawan).mp3';
+import ourSongAudio from '../assets/music/Paul Partohap - P.S. I LOVE YOU (Lyric Video).mp3';
 
 /**
  * ============================================================
@@ -17,7 +17,7 @@ import ourSongAudio from '../assets/music/Sampai Jadi Debu - Banda Neira (Saxoph
  */
 export const birthdayData = {
   projectTitle: 'A Little Surprise For You',
-  tagline: 'Every little moment with you deserves to be celebrated.',
+  tagline: '',
 
   // Names & Date
   senderName: 'Ravika Cinta Diniyah',
@@ -36,7 +36,7 @@ export const birthdayData = {
   // Section 2: Birthday Hero
   heroMessage: 'Happy Birthday, My Love!',
   heroSubheading:
-    'Today is not just another day. Today is the day someone as wonderful as you came into this world.',
+    'Hari ini bukan sekadar hari biasa. Hari ini adalah hari di mana seseorang yang begitu luar biasa sepertimu hadir ke dunia ini.',
   heroButtonLabel: 'Discover Your Surprise',
 
   // Section 3: A Letter From My Heart
@@ -125,65 +125,52 @@ export const birthdayData = {
     {
       id: 1,
       icon: 'smile',
-      title: 'Your Beautiful Smile',
-      teaser: 'The quickest way to brighten even my heaviest day.',
-      note: 'There is something effortlessly warm about your smile. It shows up and suddenly every little worry I carried feels a whole lot lighter.',
+      title: 'Senyumanmu yang indah',
     },
     {
       id: 2,
       icon: 'sparkles',
-      title: 'The Way You Laugh',
-      teaser: 'Honestly my favorite sound in the entire world.',
-      note: 'When you truly laugh and forget to hold back, it makes me want to collect a thousand tiny moments just to hear it again.',
+      title: 'Suaramu yang kadang buatku kangen',
     },
     {
       id: 3,
       icon: 'heart',
-      title: 'Your Kind Heart',
-      teaser: 'Gentle, thoughtful, and always caring about others.',
-      note: 'I admire how genuinely you notice the people around you. The kindness you give so quietly is one of the rarest things about you.',
+      title: 'Hatimu yang baik',
     },
     {
       id: 4,
       icon: 'coffee',
-      title: 'Your Little Habits',
-      teaser: 'Every tiny quirk that makes you unmistakably you.',
-      note: 'The small rituals, the expressions when you focus, the way you remember tiny details—I adore every single one of them.',
+      title: 'Clingymu yang aku sukai',
     },
     {
       id: 5,
       icon: 'sun',
-      title: 'How You Make Days Better',
-      teaser: 'Turning ordinary afternoons into treasured stories.',
-      note: 'Whether we are dressed up going somewhere special or doing absolutely nothing together, somehow you make every day feel worth keeping.',
+      title: 'Marahmu yang kadang buatku tertawa',
     },
     {
       id: 6,
       icon: 'flower',
-      title: 'Simply Being You',
-      teaser: 'No pretending, no perfection needed—just you.',
-      note: 'You never have to be anything other than yourself. Loving you as you are, right in this moment, is the easiest thing I have ever done.',
+      title: 'Penyayang',
     },
   ],
 
   // Section 6: Our Song
   // Replace the audio file in src/assets/music/ and update the import above anytime.
   music: {
-    title: 'Sampai Jadi Debu',
-    artist: '',
-    note: '"Ku aman ada bersamamu, selamanya.\nSampai kita tua, sampai jadi debu."',
+    title: 'P.S. I LOVE YOU',
+    artist: 'Paul Partohap',
+    note: '',
     source: ourSongAudio,
     cover: musicCover,
   },
 
   // Section 7: Make a Wish
   cake: {
-    eyebrow: 'A Little Tradition',
-    heading: 'Make a Wish',
-    subtitle: 'Before you continue, pause for a second and dream of something wonderful for the year ahead.',
-    instruction: 'Close your eyes, make a heartfelt wish, then tap each glowing candle—or gently blow into your microphone.',
-    successTitle: 'May all your wishes come true!',
-    successSubtitle: 'And if you ever run out of wishes, I will gladly spend every birthday helping the next one come true.',
+    eyebrow: '',
+    heading: 'Sampaikan Permohonanmu dihari ulang tahunmu',
+    subtitle: 'Sebelum kamu lanjut bayangin kue ini ada didekat kamu disaat aku gak bisa buat ngerayain bersama heheheheh',
+    successTitle: 'Semoga Semua Keinginanmu Terkabul!',
+    successSubtitle: 'Dan jika suatu saat keinginanmu habis, dengan senang hati aku akan menghabiskan setiap hari ulang tahunmu untuk membantu mewujudkan keinginanmu.',
   },
 
   // Section 8: The Secret Message
@@ -193,17 +180,22 @@ export const birthdayData = {
     hint: 'Tap the gift box to unwrap your secret note.',
     label: 'Just Between Us',
     message:
-      'You will always be someone deeply special to me. Thank you for letting me love you, learn you, and walk beside you through every season. If I could give you one thing today, it would be the ability to see yourself through my eyes—so you would finally realize how extraordinary you truly are.',
-    footnote: 'Saved for you, always and forever.',
+      'Terima kasih telah menerimaku walaupun itu masih belom sepenuhnya menerima, dan makasih juga udah ada disini yang setiap hari kadang berantem kadang pengen bilang masing masing cuman pada akhirnya tetap bersama kembali, emang hidup tuh kalo gak ada masalah sama kamu kayak hampa aja pengen bercandain kamu yang kadang ujung ujung nya malah ngambek beneran hahahaha tapi seru apalagi kalo udah pusing soal apapun itu dengerin suara kamu aja kek udah bikin ngantuk bikin pengen kamu ngomong trus tapi aku tidur hehehe.',
+  },
+
+  loveQuestion: {
+    question: 'Kamu sayang aku kan?',
+    yesLabel: 'Iya',
+    noLabel: 'Tidak',
+    yesResponse: 'Beneran sayang aku? Aku juga sayang kamu!',
   },
 
   // Section 9: Final Moment
   favoritePhoto: {
     image: favoriteMoment,
-    caption: 'My favorite place will always be right next to you.',
+    caption: 'Bagian favorit yang nantinya akan dinanti nanti',
   },
   finalHeading: 'Happy Birthday Once Again, My Love.',
-  finalSubtitle:
-    'Thank you for being part of my story. I hope this little surprise makes your day a little more special.',
+  finalSubtitle: '',
   closingMessage: 'I love you. Happy Birthday!',
 };

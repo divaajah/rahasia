@@ -30,9 +30,6 @@ export function OurSong({ audio }) {
           <h2 className="mt-3 font-serif text-4xl font-medium tracking-tight text-dark-text sm:text-5xl">
             Our Song
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm font-light text-muted-text sm:text-base">
-            Press play whenever you&rsquo;re ready—it keeps playing softly as you explore the rest of your surprise.
-          </p>
         </motion.div>
 
         {/* Vinyl Keepsake Player Card */}

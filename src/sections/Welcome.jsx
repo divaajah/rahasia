@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { FloatingHearts } from '../components/FloatingHearts';
-import { FloatingBalloons } from '../components/FloatingBalloons';
 import { SparkleEffect } from '../components/SparkleEffect';
 import { birthdayData } from '../data/birthdayData';
 
@@ -46,7 +45,6 @@ export function Welcome({ onEnter }) {
         className="orb-cream pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
       />
 
-      <FloatingBalloons perSide={3} />
       <FloatingHearts count={9} />
       <SparkleEffect count={10} />
 

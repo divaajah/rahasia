@@ -8,7 +8,7 @@ import { birthdayData } from '../data/birthdayData';
 
 export const SecretMessage = memo(function SecretMessage() {
   const [isOpen, setIsOpen] = useState(false);
-  const { secret, senderName } = birthdayData;
+  const { secret } = birthdayData;
 
   const handleOpen = () => {
     if (isOpen) return;
@@ -80,10 +80,6 @@ export const SecretMessage = memo(function SecretMessage() {
 
               <p className="mt-5 font-serif text-xl italic leading-[1.85] text-dark-text sm:text-2xl">
                 &ldquo;{secret.message}&rdquo;
-              </p>
-
-              <p className="mt-6 font-handwriting text-2xl text-deep-rose-dark sm:text-3xl">
-                {secret.footnote} — {senderName}
               </p>
 
               <button

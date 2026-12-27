@@ -1,9 +1,7 @@
 import React, { memo, useCallback, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Mic, MicOff, RotateCcw, Sparkles, Wind } from 'lucide-react';
+import { Flame, RotateCcw, Sparkles, Wind } from 'lucide-react';
 import { fireRomanticConfetti } from '../components/ConfettiEffect';
-import { FloatingBalloons } from '../components/FloatingBalloons';
-import { useMicBlow } from '../hooks/useMicBlow';
 import { birthdayData } from '../data/birthdayData';
 
 const CANDLE_POSITIONS = [110, 160, 210];
@@ -42,13 +40,6 @@ export const BirthdayCake = memo(function BirthdayCake() {
     [celebrate]
   );
 
-  const blowOutNext = useCallback(() => {
-    const nextIdx = candlesLit.findIndex((lit) => lit);
-    if (nextIdx !== -1) {
-      blowOutCandle(nextIdx);
-    }
-  }, [candlesLit, blowOutCandle]);
-
   const blowOutAll = useCallback(() => {
     if (allOut) return;
     setCandlesLit([false, false, false]);
@@ -62,18 +53,12 @@ export const BirthdayCake = memo(function BirthdayCake() {
     setWishMode(true);
   };
 
-  const mic = useMicBlow({
-    onBlowDetected: blowOutNext,
-    enabled: wishMode && !allOut,
-  });
-
   return (
     <section
       id="wish"
       className="relative overflow-hidden bg-gradient-to-b from-cream via-soft-pink/45 to-cream px-6 py-24 sm:py-32"
     >
       {/* Subtle zero-cost warm glow behind cake when candles are lit */}
-      <FloatingBalloons perSide={2} />
       <motion.div
         aria-hidden="true"
         animate={{
@@ -281,42 +266,14 @@ export const BirthdayCake = memo(function BirthdayCake() {
                   {birthdayData.cake.instruction}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={blowOutAll}
-                    className="inline-flex items-center gap-2 rounded-full bg-deep-rose-dark px-6 py-3 text-sm font-medium text-cream shadow-soft transition-all hover:bg-dark-text"
-                  >
-                    <Wind className="h-4 w-4" />
-                    <span>Blow Out Candles</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={mic.isListening ? mic.stopListening : mic.startListening}
-                    className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-medium transition-colors ${
-                      mic.isListening
-                        ? 'border-deep-rose-dark bg-soft-pink text-deep-rose-dark'
-                        : 'border-blush-pink bg-cream text-dark-text hover:bg-soft-pink'
-                    }`}
-                  >
-                    {mic.isListening ? (
-                      <>
-                        <MicOff className="h-4 w-4" />
-                        <span>Listening... Blow Gently</span>
-                      </>
-                    ) : (
-                      <>
-                        <Mic className="h-4 w-4" />
-                        <span>Use Mic to Blow</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {mic.micError && (
-                  <p className="text-xs text-deep-rose-dark">{mic.micError}</p>
-                )}
+                <button
+                  type="button"
+                  onClick={blowOutAll}
+                  className="inline-flex items-center gap-2 rounded-full bg-deep-rose-dark px-6 py-3 text-sm font-medium text-cream shadow-soft transition-all hover:bg-dark-text"
+                >
+                  <Wind className="h-4 w-4" />
+                  <span>Blow Out Candles</span>
+                </button>
               </motion.div>
             )}
 

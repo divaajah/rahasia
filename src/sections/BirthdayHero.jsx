@@ -2,7 +2,6 @@ import React, { memo, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { FloatingHearts } from '../components/FloatingHearts';
-import { FloatingBalloons } from '../components/FloatingBalloons';
 import { SparkleEffect } from '../components/SparkleEffect';
 import { birthdayData } from '../data/birthdayData';
 
@@ -91,7 +90,6 @@ export const BirthdayHero = memo(function BirthdayHero() {
         </motion.svg>
       </motion.div>
 
-      <FloatingBalloons perSide={3} />
       <FloatingHearts count={6} />
       <SparkleEffect count={8} />
 
